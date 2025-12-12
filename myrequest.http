@@ -1,0 +1,30 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@baseUrl = https://localhost:7073
+
+GET {{baseUrl}}/
+
+###
+
+GET {{baseUrl}}/api/todos
+###
+
+GET {{baseUrl}}/api/todos/3
+###
+
+POST {{baseUrl}}/api/todos
+content-type: application/json
+
+{
+  "Id": 3,
+  "Name": "go to space",
+  "DueDate": "2025-12-12",
+  "IsCompleted": false
+}
+
+###
+
+DELETE {{baseUrl}}/api/todos/2
+
+###
+
+GET {{baseUrl}}/api/todos/2
