@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Rewrite;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<ITaskService>(new InMemoryTaskService());    
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
 app.UseRewriter(new RewriteOptions().AddRedirect("api/tasks/(.*)", "api/todos/$1"));
@@ -60,6 +62,9 @@ app.MapDelete("/api/todos/{id}", (int id, ITaskService service) => {
     return TypedResults.NoContent();
 });
 
+app.UseHttpsRedirection();
+app.UseAuthentication();
+app.MapControllers();
 app.Run();
 
 public record Todo(int Id, string Name, DateTime DueDate, bool IsCompleted);
