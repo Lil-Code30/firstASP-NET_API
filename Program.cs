@@ -18,7 +18,7 @@ app.Use(async (context, next) =>
 app.MapGet("/", () => "Hello World!");
 
 var todos = new List<Todo>();
-app.MapGet("/api/todos", () => todos);
+app.MapGet("/api/todos", () => todos); 
 
 app.MapGet("/api/todos/{id}",Results<Ok<Todo>, NotFound> (int id) =>
 {
@@ -31,6 +31,26 @@ app.MapPost("/api/todos", (Todo task) =>
 {
     todos.Add(task);
     return TypedResults.Created("/api/todos/{id}", task);
+}).AddEndpointFilter(async (context, next) =>
+{
+    var taskArgument = context.GetArgument<Todo>(0);
+    var errors = new Dictionary<string, string[]>();
+
+    if (taskArgument.DueDate < DateTime.UtcNow)
+    {
+        errors.Add(nameof(Todo.DueDate), ["Cannot have due date in the past "]);
+    }
+
+    if (taskArgument.IsCompleted)
+    {
+        errors.Add(nameof(Todo.IsCompleted), ["Cannot add completed todo."]);
+    }
+
+    if (errors.Count > 0) { 
+        return Results.ValidationProblem(errors);
+    }
+
+   return await next(context);
 });
 
 app.MapDelete("/api/todos/{id}", (int id) => {
