@@ -16,7 +16,7 @@ content-type: application/json
 
 {
   "Id": 3,
-  "Name": "go to space",
+  "Name": "go to gym",
   "DueDate": "2025-12-12",
   "IsCompleted": false
 }
@@ -28,3 +28,6 @@ DELETE {{baseUrl}}/api/todos/2
 ###
 
 GET {{baseUrl}}/api/todos/2
+###
+
+GET {{baseUrl}}/api/tasks/2

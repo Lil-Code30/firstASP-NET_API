@@ -1,9 +1,12 @@
 
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Rewrite;
 
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
+
+app.UseRewriter(new RewriteOptions().AddRedirect("api/tasks/(.*)", "api/todos/$1"));
 
 app.MapGet("/", () => "Hello World!");
 
