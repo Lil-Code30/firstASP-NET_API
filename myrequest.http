@@ -40,3 +40,30 @@ Accept: application/json
 GET {{baseUrl}}/api/books/2
 Accept: application/json
 ###
+
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "id": 21,
+  "title": "To Kill a Mockingbird",
+  "author": "Harper Lee",
+  "yearPublished": 1960
+}
+###
+
+PUT {{baseUrl}}/api/books/21
+Content-Type: application/json
+
+{
+  "id": 15,
+  "title": "To Kill a Mockingbird",
+  "author": "Harper Lee",
+  "yearPublished": 1960
+}
+###
+
+DELETE {{baseUrl}}/api/books/21
+Accept: application/json
+
+###
