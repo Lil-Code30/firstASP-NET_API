@@ -56,7 +56,6 @@ PUT {{baseUrl}}/api/books/21
 Content-Type: application/json
 
 {
-  "id": 15,
   "title": "To Kill a Mockingbird",
   "author": "Harper Lee",
   "yearPublished": 1960
