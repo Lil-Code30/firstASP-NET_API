@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Rewrite;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<ITaskService>(new InMemoryTaskService());    
 var app = builder.Build();
 
 app.UseRewriter(new RewriteOptions().AddRedirect("api/tasks/(.*)", "api/todos/$1"));
@@ -63,3 +64,38 @@ app.MapDelete("/api/todos/{id}", (int id) => {
 app.Run();
 
 public record Todo(int Id, string Name, DateTime DueDate, bool IsCompleted);
+
+interface ITaskService
+{
+    Todo? GetTodoById(int Id);
+    List<Todo> GetTodos();
+    void DeleteTodoById(int id);
+    Todo AddTodo(Todo task);
+}
+
+public class InMemoryTaskService : ITaskService
+{
+    private readonly List<Todo> _tasks = new List<Todo>();
+
+    public Todo? GetTodoById(int id)
+    {
+        return _tasks.SingleOrDefault(x => x.Id == id);
+    }
+
+    public List<Todo> GetTodos()
+    {
+        return _tasks;
+    }
+
+    public void DeleteTodoById(int id)
+    {
+        _tasks.RemoveAll(x => x.Id == id);
+    }
+
+    public Todo AddTodo(Todo task)
+    {
+        _tasks.Add(task);
+
+        return task;
+    }
+}
