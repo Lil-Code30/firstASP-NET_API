@@ -31,3 +31,12 @@ GET {{baseUrl}}/api/todos/3
 ###
 
 GET {{baseUrl}}/api/tasks/3
+###
+
+GET {{baseUrl}}/api/books
+Accept: application/json
+###
+
+GET {{baseUrl}}/api/books/2
+Accept: application/json
+###
